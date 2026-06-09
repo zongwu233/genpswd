@@ -15,11 +15,12 @@
 ## 安装
 
 ```bash
-git clone https://github.com/zongwu233/genpswd.git ~/genpwd
-chmod +x ~/genpwd/genpwd.sh
+git clone https://github.com/zongwu233/genpswd.git
+cd genpswd
+chmod +x genpwd.sh
 
 # （可选）创建软链接，任意目录可用
-sudo ln -s ~/genpwd/genpwd.sh /usr/local/bin/genpwd
+sudo ln -s "$(pwd)/genpwd.sh" /usr/local/bin/genpwd
 ```
 
 ## 使用

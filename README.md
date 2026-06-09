@@ -15,11 +15,12 @@ A lightweight Bash CLI password generator. Uses `/dev/urandom` as the entropy so
 ## Install
 
 ```bash
-git clone https://github.com/zongwu233/genpswd.git ~/genpwd
-chmod +x ~/genpwd/genpwd.sh
+git clone https://github.com/zongwu233/genpswd.git
+cd genpswd
+chmod +x genpwd.sh
 
 # Optional: add to PATH for global access
-sudo ln -s ~/genpwd/genpwd.sh /usr/local/bin/genpwd
+sudo ln -s "$(pwd)/genpwd.sh" /usr/local/bin/genpwd
 ```
 
 ## Usage
