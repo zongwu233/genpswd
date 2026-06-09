@@ -1,108 +1,103 @@
 # genpwd
 
-一个轻量的 Bash CLI 密码生成器。使用 `/dev/urandom` 作为随机源，零外部依赖，开箱即用。
+[中文文档](README.zh-CN.md)
 
-## 功能
+A lightweight Bash CLI password generator. Uses `/dev/urandom` as the entropy source, zero dependencies, ready to use.
 
-- 4 种预设密码策略（strong / standard / simple / pin）
-- 自定义密码长度和生成数量
-- 排除易混淆字符（0/O/o, 1/I/l/L 等）
-- 密码强度评估（弱/中/强/极强）
-- 一键复制到剪贴板（需要 xclip）
+## Features
 
-## 安装
+- 4 preset password strategies (strong / standard / simple / pin)
+- Custom password length and count
+- Exclude confusable characters (0/O/o, 1/I/l/L, etc.)
+- Password strength evaluation (weak / medium / strong / very strong)
+- Copy to clipboard (requires xclip)
+
+## Install
 
 ```bash
-# 克隆到本地
-git clone <repo-url> ~/project/genpwd
+git clone https://github.com/zongwu233/genpswd.git ~/genpwd
+chmod +x ~/genpwd/genpwd.sh
 
-# 添加执行权限
-chmod +x ~/project/genpwd/genpwd.sh
-
-# （可选）创建全局软链接，任意目录可用
-sudo ln -s ~/project/genpwd/genpwd.sh /usr/local/bin/genpwd
+# Optional: add to PATH for global access
+sudo ln -s ~/genpwd/genpwd.sh /usr/local/bin/genpwd
 ```
 
-## 使用
+## Usage
 
-### 基本用法
+### Basic
 
 ```bash
-# 默认生成 12 位标准密码（大小写 + 数字 + 特殊字符）
+# Generate a 12-char standard password (upper + lower + digits + symbols)
 ./genpwd.sh
 ```
 
-### 指定策略
+### Strategy
 
 ```bash
-# 强密码（16 位）
+# Strong password (16 chars)
 ./genpwd.sh -s strong
 
-# 简单密码（8 位，不含特殊字符）
+# Simple password (8 chars, no symbols)
 ./genpwd.sh -s simple
 
-# 纯数字 PIN（6 位）
+# Numeric PIN (6 digits)
 ./genpwd.sh -s pin
 ```
 
-### 自定义参数
+### Options
 
 ```bash
-# 自定义长度
+# Custom length
 ./genpwd.sh -l 20
 
-# 一次生成 5 个密码
+# Generate 5 passwords at once
 ./genpwd.sh -c 5
 
-# 排除易混淆字符
+# Exclude confusable characters
 ./genpwd.sh -e
-```
 
-### 附加功能
-
-```bash
-# 显示密码强度评估
+# Show strength evaluation
 ./genpwd.sh -S
 
-# 复制到剪贴板
+# Copy to clipboard
 ./genpwd.sh -x
 
-# 组合使用：生成强密码 + 强度评估 + 复制到剪贴板
+# Combine: strong password + strength + clipboard
 ./genpwd.sh -s strong -S -x
 ```
 
-## 全部选项
+## All Options
 
 ```
-用法: genpwd.sh [选项]
+Usage: genpwd.sh [options]
 
-选项:
-  -s, --strategy   密码策略: strong|standard|simple|pin (默认: standard)
-  -l, --length     自定义密码长度 (覆盖策略默认长度)
-  -c, --count      生成密码数量 (默认: 1)
-  -e, --exclude    排除易混淆字符 (0/O/o, 1/I/l/L)
-  -S, --strength   显示密码强度评估
-  -x, --clipboard  复制到剪贴板 (需要 xclip)
-  -h, --help       显示帮助
+Options:
+  -s, --strategy   Strategy: strong|standard|simple|pin (default: standard)
+  -l, --length     Custom password length (overrides strategy default)
+  -c, --count      Number of passwords to generate (default: 1)
+  -e, --exclude    Exclude confusable characters (0/O/o, 1/I/l/L)
+  -S, --strength   Show password strength evaluation
+  -x, --clipboard  Copy to clipboard (requires xclip)
+  -h, --help       Show help
 ```
 
-## 密码策略
+## Strategies
 
-| 策略 | 长度 | 字符集 | 适用场景 |
-|------|------|--------|----------|
-| strong | 16 | 大小写 + 数字 + 特殊字符 | 重要账户（银行、主邮箱） |
-| standard | 12 | 大小写 + 数字 + 特殊字符 | 常规网站注册 |
-| simple | 8 | 大小写 + 数字 | 简单场景 |
-| pin | 6 | 纯数字 | PIN 码 |
+| Strategy | Length | Charset | Use Case |
+|----------|--------|---------|----------|
+| strong | 16 | upper + lower + digits + symbols | Critical accounts |
+| standard | 12 | upper + lower + digits + symbols | General registration |
+| simple | 8 | upper + lower + digits | Low-security needs |
+| pin | 6 | digits only | PIN codes |
 
-## 依赖
+## Dependencies
 
 - **Bash 4.0+**
-- **xclip**（可选，仅 `-x` 剪贴板功能需要）
+- **xclip** (optional, for `-x` clipboard support)
 
 ```bash
 # Ubuntu / Debian
 sudo apt install xclip
 
-# macOS（自带 pbcopy，无需额外安装）
+# macOS (pbcopy built-in, no install needed)
 ```
