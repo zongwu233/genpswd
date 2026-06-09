@@ -22,7 +22,7 @@ strategy="standard"
 custom_length=""
 count=1
 exclude_confusing=false
-show_strength=false
+show_strength=true
 use_clipboard=false
 
 # ── 帮助信息 ────────────────────────────────────────────────
@@ -31,30 +31,40 @@ usage() {
 用法: genpwd.sh [选项]
 
 选项:
-  -s, --strategy   密码策略: strong|standard|simple|pin (默认: standard)
-  -l, --length     自定义密码长度 (覆盖策略默认长度)
-  -c, --count      生成密码数量 (默认: 1)
-  -e, --exclude    排除易混淆字符 (0/O/o, 1/I/l/L)
-  -S, --strength   显示密码强度评估
-  -x, --clipboard  复制到剪贴板 (需要 xclip)
-  -h, --help       显示帮助
+  -s, --strategy    策略: strong|standard|simple|pin (默认: standard)
+  -l, --length      自定义密码长度 (覆盖策略默认长度)
+  -c, --count       生成密码数量 (默认: 1)
+  -e, --exclude     排除易混淆字符 (0/O/o, 1/I/l/L)
+  -S, --no-strength 隐藏密码强度评估
+  -x, --clipboard   复制到剪贴板 (需要 xclip)
+  -h, --help        显示帮助
 EOF
     exit 0
 }
 
 # ── 参数解析 ────────────────────────────────────────────────
+require_arg() {
+    if [[ -z "${2:-}" ]]; then
+        echo "错误: $1 需要一个参数" >&2
+        exit 1
+    fi
+}
+
 parse_args() {
     while [[ $# -gt 0 ]]; do
         case "$1" in
             -s|--strategy)
+                require_arg "$1" "${2:-}"
                 strategy="$2"
                 shift 2
                 ;;
             -l|--length)
+                require_arg "$1" "${2:-}"
                 custom_length="$2"
                 shift 2
                 ;;
             -c|--count)
+                require_arg "$1" "${2:-}"
                 count="$2"
                 shift 2
                 ;;
@@ -62,8 +72,8 @@ parse_args() {
                 exclude_confusing=true
                 shift
                 ;;
-            -S|--strength)
-                show_strength=true
+            -S|--no-strength)
+                show_strength=false
                 shift
                 ;;
             -x|--clipboard)
@@ -74,8 +84,8 @@ parse_args() {
                 usage
                 ;;
             *)
-                echo "未知选项: $1" >&2
-                usage
+                echo "错误: 未知选项 '$1'" >&2
+                exit 1
                 ;;
         esac
     done
@@ -272,10 +282,10 @@ evaluate_strength() {
     fi
 
     # 输出等级
-    if   ((score >= 9)); then echo "极强"
-    elif ((score >= 7)); then echo "强"
-    elif ((score >= 5)); then echo "中"
-    else echo "弱"
+    if   ((score >= 9)); then echo "very strong"
+    elif ((score >= 7)); then echo "strong"
+    elif ((score >= 5)); then echo "medium"
+    else echo "weak"
     fi
 }
 
@@ -327,7 +337,7 @@ main() {
         if $show_strength; then
             local strength
             strength=$(evaluate_strength "$password")
-            echo "  强度: $strength"
+            echo "  strength: $strength"
         fi
     done
 

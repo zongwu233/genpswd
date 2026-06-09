@@ -57,14 +57,14 @@ sudo ln -s "$(pwd)/genpwd.sh" /usr/local/bin/genpwd
 # Exclude confusable characters
 ./genpwd.sh -e
 
-# Show strength evaluation
+# Hide strength evaluation
 ./genpwd.sh -S
 
 # Copy to clipboard
 ./genpwd.sh -x
 
-# Combine: strong password + strength + clipboard
-./genpwd.sh -s strong -S -x
+# Combine: strong password + clipboard (strength shown by default)
+./genpwd.sh -s strong -x
 ```
 
 ## All Options
@@ -73,13 +73,13 @@ sudo ln -s "$(pwd)/genpwd.sh" /usr/local/bin/genpwd
 Usage: genpwd.sh [options]
 
 Options:
-  -s, --strategy   Strategy: strong|standard|simple|pin (default: standard)
-  -l, --length     Custom password length (overrides strategy default)
-  -c, --count      Number of passwords to generate (default: 1)
-  -e, --exclude    Exclude confusable characters (0/O/o, 1/I/l/L)
-  -S, --strength   Show password strength evaluation
-  -x, --clipboard  Copy to clipboard (requires xclip)
-  -h, --help       Show help
+  -s, --strategy    Strategy: strong|standard|simple|pin (default: standard)
+  -l, --length      Custom password length (overrides strategy default)
+  -c, --count       Number of passwords to generate (default: 1)
+  -e, --exclude     Exclude confusable characters (0/O/o, 1/I/l/L)
+  -S, --no-strength Hide password strength evaluation
+  -x, --clipboard   Copy to clipboard (requires xclip)
+  -h, --help        Show help
 ```
 
 ## Strategies

@@ -57,14 +57,14 @@ sudo ln -s "$(pwd)/genpwd.sh" /usr/local/bin/genpwd
 # 排除易混淆字符
 ./genpwd.sh -e
 
-# 显示密码强度评估
+# 隐藏强度评估
 ./genpwd.sh -S
 
 # 复制到剪贴板
 ./genpwd.sh -x
 
-# 组合使用：强密码 + 强度评估 + 复制到剪贴板
-./genpwd.sh -s strong -S -x
+# 组合使用：强密码 + 复制到剪贴板（默认显示强度）
+./genpwd.sh -s strong -x
 ```
 
 ## 全部选项
@@ -73,13 +73,13 @@ sudo ln -s "$(pwd)/genpwd.sh" /usr/local/bin/genpwd
 Usage: genpwd.sh [options]
 
 Options:
-  -s, --strategy   密码策略: strong|standard|simple|pin (默认: standard)
-  -l, --length     自定义密码长度 (覆盖策略默认长度)
-  -c, --count      生成密码数量 (默认: 1)
-  -e, --exclude    排除易混淆字符 (0/O/o, 1/I/l/L)
-  -S, --strength   显示密码强度评估
-  -x, --clipboard  复制到剪贴板 (需要 xclip)
-  -h, --help       显示帮助
+  -s, --strategy    密码策略: strong|standard|simple|pin (默认: standard)
+  -l, --length      自定义密码长度 (覆盖策略默认长度)
+  -c, --count       生成密码数量 (默认: 1)
+  -e, --exclude     排除易混淆字符 (0/O/o, 1/I/l/L)
+  -S, --no-strength 隐藏密码强度评估
+  -x, --clipboard   复制到剪贴板 (需要 xclip)
+  -h, --help        显示帮助
 ```
 
 ## 密码策略
